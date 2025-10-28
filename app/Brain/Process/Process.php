@@ -45,16 +45,16 @@ class Process
 
             }
 
-             $this->payload = $task::dispatchSync(
-                 $this->payload
-             );
-            // $temp = $task::dispatchSync(
-            //     $this->payload
-            // );
+            $this->payload = $task::dispatchSync(
+                $this->payload
+            );
+            //  $temp = $task::dispatchSync(
+            //      $this->payload
+            //  );
 
             //$this->payload = $temp->payload;
 
-            // dd($temp, $this->payload);
+            //dd($temp, $this->payload);
         }
         return $this->payload;
         // Lógica para criar o usuário
