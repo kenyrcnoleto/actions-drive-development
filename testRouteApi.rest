@@ -1,0 +1,16 @@
+
+
+POST http://localhost:8000/api/users HTTP/1.1
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "John Doe",
+    "email": "joe6@doe.com",
+    "password": "password123",
+    
+    "birthday": "1990-01-01",
+    "start_date": "2025-10-01",
+    "position": "Developer",
+    "salary": 60000
+}

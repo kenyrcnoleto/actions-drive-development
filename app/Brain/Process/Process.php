@@ -25,15 +25,14 @@ class Process
 
         foreach ($this->tasks as $task) {
 
-            // if(isset($this->payload['cancelProcess']) && $this->payload['cancelProcess'] === true) {
-
-            //     unset($this->payload['cancelProcess']);
-            //     // Se o processo foi cancelado, saia do loop
-            //     return $this->payload;
-            // }
-            // $task::dispatchSync(
-            //     $user
-            // );
+             if(isset($this->payload['cancelProcess']) && $this->payload['cancelProcess'] === true) {
+                unset($this->payload['cancelProcess']);
+                 // Se o processo foi cancelado, saia do loop
+                 return $this->payload;
+             }
+            //  $task::dispatchSync(
+            //      $user
+            //  );
 
             if((new ReflectionClass($task))->implementsInterface(ShouldQueue::class)) {
                 // Se a tarefa implementa ShouldQueue, use dispatchSync
@@ -45,14 +44,14 @@ class Process
 
             }
 
-            $this->payload = $task::dispatchSync(
+            // $this->payload = $task::dispatchSync(
+            //     $this->payload
+            // );
+            $temp = $task::dispatchSync(
                 $this->payload
             );
-            //  $temp = $task::dispatchSync(
-            //      $this->payload
-            //  );
 
-            //$this->payload = $temp->payload;
+            $this->payload = $temp->payload;
 
             //dd($temp, $this->payload);
         }

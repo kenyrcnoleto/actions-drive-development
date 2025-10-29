@@ -9,21 +9,27 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
 
-class CreateUser
+class CreateUser extends Tasks
 {
-    use Dispatchable;
+    
+    public function handle(): self
+    {
 
-    public function __construct(
-        public mixed $payload
-    )
-    {
-    }
-    public function handle(): User
-    {
+        if(!now()->between(now()->day(1), now()->day(5))) {
+            Log::info('Usuário só pode ser criado entre os dias 1 e 5 do mes');
+
+            $this->payload['cancelProcess'] = true;
+
+            return $this;
+           
+        }
+
         $user = User::query()->create($this->payload);
 
         Log::info('criado o usuario');
 
-        return $user;
+        $this->payload['user'] = $user;
+
+        return $this;
     }
 }
