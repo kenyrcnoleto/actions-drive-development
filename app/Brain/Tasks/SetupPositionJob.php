@@ -11,15 +11,17 @@ use Illuminate\Support\Facades\Log;
 
 class SetupPositionJob extends Tasks
 {
-   
+   /**
+    * @property-read User $user
+    */
     public function handle(): self
     {
         $payload = $this->payload;
 
          Log::info('configurar o histórico de cargo', [
-            'user_id' => $payload['user']->id,
-            'position' => $payload['user']->position,
-            'start_date' => $payload['user']->start_date,
+            'user_id' => $this->user->id,
+            'position' => $this->user->position,
+            'start_date' => $this->user->start_date,
         ]);
         //  Log::info('configurar o histórico de cargo', [
         //      'user_id' => $this->user->id,

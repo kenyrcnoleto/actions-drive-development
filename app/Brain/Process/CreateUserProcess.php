@@ -23,11 +23,11 @@ class  CreateUserProcess extends Process
     public array $tasks = [
 
       CreateUser::class,
-      // SendsWelcomeNotificationJob::class,
-      // SendMessageToLeaderJob::class,
+      SendsWelcomeNotificationJob::class,
+      SendMessageToLeaderJob::class,
       //VerifyAproveList::class,
       SetupPositionJob::class,
-      // SetupSalaryJob::class,
+      SetupSalaryJob::class,
     ];
 
 
