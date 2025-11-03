@@ -25,7 +25,16 @@ class Tasks
 
     public function __get(string $name)
     {
-        return $this->payload[$name] ?? null;
+        if(isset($this->payload[$name])) {
+            return data_get($this->payload, $name);
+        }
+
+        if(property_exists($this, $name)) {
+            return $this->$name;
+        }
+        
+        //return $this->payload[$name] ?? null;
+
     }
 
     public function __set(string $name, $value): void

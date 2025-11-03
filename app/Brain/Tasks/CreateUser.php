@@ -26,7 +26,7 @@ class CreateUser extends Tasks
     public function handle(): self
     {
 
-        if(now()->between(now()->day(1), now()->day(5))) {
+        if(!now()->between(now()->day(1), now()->day(5))) {
             Log::info('Usuário só pode ser criado entre os dias 1 e 5 do mes');
 
             
