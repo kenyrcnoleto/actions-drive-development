@@ -6,7 +6,7 @@ Accept: application/json
 
 {
     "name": "John Doe",
-    "email": "joe6@doe.com",
+    "email": "joe22@doe.com",
     "password": "password123",
     
     "birthday": "1990-01-01",
