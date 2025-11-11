@@ -2,8 +2,10 @@
 
 namespace App\Brain\Process;
 
+use App\Brain\Tasks\SendsWelcomeNotificationJob;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Support\Facades\DB;
 use ReflectionClass;
 
 class Process
@@ -23,38 +25,52 @@ class Process
         //     $this->payload
         // );
 
-        foreach ($this->tasks as $task) {
+        DB::beginTransaction();
 
-             if(isset($this->payload['cancelProcess']) && $this->payload['cancelProcess'] === true) {
-                unset($this->payload['cancelProcess']);
-                 // Se o processo foi cancelado, saia do loop
-                 return $this->payload;
-             }
-            //  $task::dispatchSync(
-            //      $user
-            //  );
+        try {
+            //$result = $this->executeTasks();
+            foreach ($this->tasks as $task) {
+    
+                 if(isset($this->payload['cancelProcess']) && $this->payload['cancelProcess'] === true) {
+                    unset($this->payload['cancelProcess']);
+                     // Se o processo foi cancelado, saia do loop
+                     return $this->payload;
+                 }
+                //  $task::dispatchSync(
+                //      $user
+                //  );
+    
+                if((new ReflectionClass($task))->implementsInterface(ShouldQueue::class)) {
+                    // Se a tarefa implementa ShouldQueue, use dispatchSync
 
-            if((new ReflectionClass($task))->implementsInterface(ShouldQueue::class)) {
-                // Se a tarefa implementa ShouldQueue, use dispatchSync
-                $task::dispatch(
+                    $task::dispatch(
+                        $this->payload
+                    )->afterCommit();
+    
+                    continue;
+    
+                }
+    
+                // $this->payload = $task::dispatchSync(
+                //     $this->payload
+                // );
+                $temp = $task::dispatchSync(
                     $this->payload
                 );
-
-                continue;
-
+    
+                $this->payload = $temp->payload;
+    
+                //dd($temp, $this->payload);
             }
-
-            // $this->payload = $task::dispatchSync(
-            //     $this->payload
-            // );
-            $temp = $task::dispatchSync(
-                $this->payload
-            );
-
-            $this->payload = $temp->payload;
-
-            //dd($temp, $this->payload);
+            DB::commit();
+            //return $result;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            
+            report($e);
+            throw $e;
         }
+
         return $this->payload;
         // Lógica para criar o usuário
         // Exemplo: return User::create($this->data);

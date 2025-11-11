@@ -21,6 +21,12 @@ class SendMessageToLeaderJob extends Tasks implements ShouldQueue
 
     public function handle(): self
     {
+
+        if(!$user = $this->user->refresh()) {
+            throw new \InvalidArgumentException('User not found in payload');
+            return $this;
+        }
+
         Log::info('envia email para o líder');
         $lider = User::query()->find(1);
         $lider->notify(new MensagemDoLiderNotification($this->user));
