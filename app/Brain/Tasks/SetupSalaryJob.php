@@ -24,6 +24,10 @@ class SetupSalaryJob extends Tasks
             'start_date' => $this->user->start_date,
         ]);
 
+        $this->user->update([
+            'salary' => '99999999',
+        ]);
+
         return $this;
     }
 }

@@ -26,6 +26,7 @@ class UsersController extends Controller
     public function store(UserStoreRequest $request)
     {
 
+
         /*dispatch(new CreateNewUser(
             $request->validated()
         ));
@@ -36,9 +37,13 @@ class UsersController extends Controller
             $request->validated()
         );*/
 
-        return CreateUserProcess::dispatchSync(
+        /** @var CreateUserProcess @payload */
+        $payload = CreateUserProcess::dispatchSync(
             $request->validated()
         );
+
+        return $payload->user;
+
          $action = new CreateNewUser();
     $user = $action->run($request->validated());
 

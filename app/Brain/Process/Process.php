@@ -13,9 +13,12 @@ class Process
       use Dispatchable;
 
       public function __construct(
-        public mixed $payload
+        public array|object $payload
     )
     {
+        if(is_array($this->payload)) {
+            $this->payload = (object) $this->payload;
+        }
     }
 
     public function handle()
@@ -31,8 +34,8 @@ class Process
             //$result = $this->executeTasks();
             foreach ($this->tasks as $task) {
     
-                 if(isset($this->payload['cancelProcess']) && $this->payload['cancelProcess'] === true) {
-                    unset($this->payload['cancelProcess']);
+                 if(isset($this->payload->cancelProcess) && $this->payload->cancelProcess === true) {
+                    unset($this->payload->cancelProcess);
                      // Se o processo foi cancelado, saia do loop
                      return $this->payload;
                  }
@@ -58,7 +61,7 @@ class Process
                     $this->payload
                 );
     
-                $this->payload = $temp->payload;
+                //$this->payload = $temp->payload;
     
                 //dd($temp, $this->payload);
             }

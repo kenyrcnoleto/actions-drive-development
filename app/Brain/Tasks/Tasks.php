@@ -13,19 +13,22 @@ class Tasks
 
     public function __construct(
         //public User $user
-        public array $payload
+        public array|object $payload
     )
     {
+        if(is_array($this->payload)) {
+            $this->payload = (object) $this->payload;
+        }
     }
 
     protected function cancelProcess(): void
     {
-        $this->payload['cancelProcess'] = true;
+        $this->payload->cancelProcess = true;
     }
 
     public function __get(string $name)
     {
-        if(isset($this->payload[$name])) {
+        if(isset($this->payload->$name)) {
             return data_get($this->payload, $name);
         }
 
@@ -39,6 +42,6 @@ class Tasks
 
     public function __set(string $name, $value): void
     {
-        $this->payload[$name] = $value;
+        $this->payload->$name = $value;
     }
 }

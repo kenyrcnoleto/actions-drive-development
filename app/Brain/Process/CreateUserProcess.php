@@ -16,6 +16,8 @@ use App\Models\User;
 use GuzzleHttp\Promise\Create;
 use Illuminate\Foundation\Bus\Dispatchable;
 
+/** @property-read User $user */
+
 class  CreateUserProcess extends Process
 {
     use Dispatchable;
