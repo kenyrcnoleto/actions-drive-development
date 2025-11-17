@@ -37,12 +37,24 @@ class UsersController extends Controller
             $request->validated()
         );*/
 
-        /** @var CreateUserProcess @payload */
-        $payload = CreateUserProcess::dispatchSync(
-            $request->validated()
-        );
+        try {
+            //code...
+            
+            /** @var CreateUserProcess @payload */
+            $payload = CreateUserProcess::dispatchSync(
+                $request->validated()
+            );
+    
+            return $payload->user;
 
-        return $payload->user;
+        } catch (\Throwable $e) {
+
+            //report($e);
+            
+            return response()->json([
+                'message' => 'Erro ao criar usuário: ' . $e->getMessage(),
+            ], 400);
+        }
 
          $action = new CreateNewUser();
     $user = $action->run($request->validated());

@@ -29,6 +29,8 @@ class SetupPositionJob extends Tasks
         //      'start_date' => $this->user->start_date,
         //  ]);
 
+       // throw new \Exception('Erro proposital para teste de job de posição');
+
         //return $this;
          return $this;
     }
