@@ -30,6 +30,7 @@ class  CreateUserProcess extends Process
       //VerifyAproveList::class,
       SetupPositionJob::class,
       SetupSalaryJob::class,
+      SetupBenefitsProcess::class,
     ];
 
 

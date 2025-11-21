@@ -3,6 +3,7 @@
 namespace App\Brain\Process;
 
 use App\Brain\Tasks\SendsWelcomeNotificationJob;
+use App\Brain\Tasks\Tasks;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\DB;
@@ -61,7 +62,7 @@ class Process
                     $this->payload
                 );
     
-                //$this->payload = $temp->payload;
+                $this->payload = $temp instanceof Tasks  ? $temp->payload : $temp;
     
                 //dd($temp, $this->payload);
             }
