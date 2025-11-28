@@ -25,6 +25,10 @@ class AppServiceProvider extends ServiceProvider
             $this->app->register(TelescopeServiceProvider::class);
         }
 
+        $this->commands([
+            \App\Arch\Processes\ProcessesMakeCommand::class,
+        ]);
+
     }
 
     /**
