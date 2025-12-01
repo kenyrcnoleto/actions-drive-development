@@ -27,6 +27,7 @@ class AppServiceProvider extends ServiceProvider
 
         $this->commands([
             \App\Arch\Processes\ProcessesMakeCommand::class,
+            \App\Arch\Tasks\TasksMakeCommand::class,
         ]);
 
     }
