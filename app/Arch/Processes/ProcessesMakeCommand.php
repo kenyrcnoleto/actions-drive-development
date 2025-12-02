@@ -2,10 +2,11 @@
 
 namespace App\Arch\Processes;
 
+use App\Arch\BaseCommand;
 use Illuminate\Console\GeneratorCommand;
 use Symfony\Component\Console\Input\InputArgument;
 
-class ProcessesMakeCommand extends GeneratorCommand
+class ProcessesMakeCommand extends BaseCommand
 {
     protected $name = 'make:process';
 
@@ -20,13 +21,18 @@ class ProcessesMakeCommand extends GeneratorCommand
 
     protected function getDefaultNamespace($rootNamespace): string
     {
-        return $rootNamespace . '\Brain\Process';
+        // return $rootNamespace . '\Brain\Process';
+        
+        $domain = $this->argument('domain');
+
+        return "$rootNamespace\Brain\\$domain\Process";
     }
 
     protected function getArguments():array
     {
       return [
           ['name', InputArgument::REQUIRED, 'The name of the process class. EX.: ExampleProcess.'],
+          ['domain', InputArgument::OPTIONAL, 'The domain where the process will be created. EX.: User, Order, etc.'],
       ];
     }
 }
