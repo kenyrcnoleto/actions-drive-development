@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Actions\CreateNewUser;
 use App\Brain\Process\CreateUserProcess;
+use App\Brain\System\Login\Query\UserReport;
 use App\Events\UserCreatedEvent;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UserStoreRequest;
@@ -17,7 +18,9 @@ class UsersController extends Controller
      */
     public function index()
     {
-        //
+        $user = new UserReport();
+
+        return $user->run();
     }
 
     /**
