@@ -21,6 +21,12 @@ class Task
         if(is_array($this->payload)) {
             $this->payload = (object) $this->payload;
         }
+
+        if(method_exists($this, 'runIn')) {
+            $this->delay(
+                $this->runIn()
+            );
+        }
     }
 
     protected function cancelProcess(): void
