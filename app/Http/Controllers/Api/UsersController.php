@@ -41,6 +41,7 @@ class UsersController extends Controller
         );*/
 
         /** @var CreateUserProcess @payload */
+        // $payload = (new CreateUserProcess($request->validated()))->handle();
         $payload = CreateUserProcess::dispatchSync(
             $request->validated()
         );
