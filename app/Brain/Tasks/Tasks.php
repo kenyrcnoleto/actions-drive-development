@@ -5,6 +5,7 @@ namespace App\Brain\Tasks;
 use Illuminate\Foundation\Bus\Dispatchable;
 use AllowDynamicProperties;
 use Illuminate\Bus\Queueable;
+use Illuminate\Support\Facades\Log;
 
 #[AllowDynamicProperties]
 class Tasks
@@ -19,6 +20,10 @@ class Tasks
         if(is_array($this->payload)) {
             $this->payload = (object) $this->payload;
         }
+
+         Log::info('Running Task ::'. static::class , [
+                    'payload' => $this->payload,
+                ] );
     }
 
     protected function cancelProcess(): void

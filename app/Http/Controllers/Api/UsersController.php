@@ -29,6 +29,7 @@ class UsersController extends Controller
     public function store(UserStoreRequest $request)
     {
 
+        //dd($request->validated());
 
         /*dispatch(new CreateNewUser(
             $request->validated()

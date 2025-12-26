@@ -7,7 +7,9 @@ use App\Brain\Tasks\Tasks;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use ReflectionClass;
 
 class Process
@@ -27,6 +29,9 @@ class Process
 
     public function handle()
     {
+        $id = \Str::uuid();
+        Context::push('process', static::class. "::$id");
+        Context::push('process_id', $id->toString());
 
         return $this->chain ? $this->chain() : $this->run();
 
@@ -73,11 +78,15 @@ class Process
         //     $this->payload
         // );
 
+        
+
         DB::beginTransaction();
 
         try {
             //$result = $this->executeTasks();
             foreach ($this->tasks as $task) {
+
+               
     
                  if(isset($this->payload->cancelProcess) && $this->payload->cancelProcess === true) {
                     unset($this->payload->cancelProcess);
