@@ -12,21 +12,26 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 
-class SendMessageToLeaderJob
+/**
+ * @property-read User $user
+ */
+
+class SendMessageToLeaderJob extends Tasks implements ShouldQueue
 {
-    use Dispatchable;
-    public function __construct(
-        public User $user
-    )
+
+    public function handle(): self
     {
-    }
-    public function handle(): User
-    {
+
+        if(!$user = $this->user->refresh()) {
+            throw new \InvalidArgumentException('User not found in payload');
+            return $this;
+        }
+
         Log::info('envia email para o líder');
         $lider = User::query()->find(1);
         $lider->notify(new MensagemDoLiderNotification($this->user));
 
-        return $this->user;
+        return $this;
     }
 
     public function failed($exception = null)

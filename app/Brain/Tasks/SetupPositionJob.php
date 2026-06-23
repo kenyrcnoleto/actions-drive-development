@@ -9,32 +9,29 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
 
-class SetupPositionJob
+class SetupPositionJob extends Tasks
 {
-    use Dispatchable;
-
-    public function __construct(
-        public User $user
-        //public array $payload
-    )
+   /**
+    * @property-read User $user
+    */
+    public function handle(): self
     {
-    }
-    public function handle(): User
-    {
-        //$payload = $this->payload;
+        $payload = $this->payload;
 
-        //  Log::info('configurar o histórico de cargo', [
-        //     'user_id' => $payload['user']->id,
-        //     'position' => $payload['user']->position,
-        //     'start_date' => $payload['user']->start_date,
-        // ]);
          Log::info('configurar o histórico de cargo', [
-             'user_id' => $this->user->id,
-             'position' => $this->user->position,
-             'start_date' => $this->user->start_date,
-         ]);
+            'user_id' => $this->user->id,
+            'position' => $this->user->position,
+            'start_date' => $this->user->start_date,
+        ]);
+        //  Log::info('configurar o histórico de cargo', [
+        //      'user_id' => $this->user->id,
+        //      'position' => $this->user->position,
+        //      'start_date' => $this->user->start_date,
+        //  ]);
+
+       // throw new \Exception('Erro proposital para teste de job de posição');
 
         //return $this;
-         return $this->user;
+         return $this;
     }
 }

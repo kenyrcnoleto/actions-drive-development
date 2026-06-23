@@ -9,16 +9,14 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
 
-class SetupSalaryJob
-{
-    use Dispatchable;
+/**
+ * @property-read User $user
+ */
 
-    public function __construct(
-        public User $user
-    )
-    {
-    }
-    public function handle(): User
+class SetupSalaryJob extends Tasks
+{
+   
+    public function handle(): self
     {
         Log::info('configurar o histórico de salário', [
             'user_id' => $this->user->id,
@@ -26,6 +24,10 @@ class SetupSalaryJob
             'start_date' => $this->user->start_date,
         ]);
 
-        return $this->user;
+        $this->user->update([
+            'salary' => '99999999',
+        ]);
+
+        return $this;
     }
 }

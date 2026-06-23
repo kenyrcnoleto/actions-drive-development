@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Actions\CreateNewUser;
 use App\Brain\Process\CreateUserProcess;
+use App\Brain\System\Login\Query\UserReport;
 use App\Events\UserCreatedEvent;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UserStoreRequest;
@@ -17,7 +18,9 @@ class UsersController extends Controller
      */
     public function index()
     {
-        //
+        $user = new UserReport();
+
+        return $user->run();
     }
 
     /**
@@ -25,6 +28,8 @@ class UsersController extends Controller
      */
     public function store(UserStoreRequest $request)
     {
+
+        //dd($request->validated());
 
         /*dispatch(new CreateNewUser(
             $request->validated()
@@ -36,9 +41,26 @@ class UsersController extends Controller
             $request->validated()
         );*/
 
-        return CreateUserProcess::dispatchSync(
+        /** @var CreateUserProcess @payload */
+        // $payload = (new CreateUserProcess($request->validated()))->handle();
+        $payload = CreateUserProcess::dispatchSync(
             $request->validated()
         );
+
+        return $payload->user;
+        /*try {
+            //code...
+            
+
+        } catch (\Throwable $e) {
+
+            //report($e);
+            
+            return response()->json([
+                'message' => 'Erro ao criar usuário: ' . $e->getMessage(),
+            ], 400);
+        }*/
+
          $action = new CreateNewUser();
     $user = $action->run($request->validated());
 

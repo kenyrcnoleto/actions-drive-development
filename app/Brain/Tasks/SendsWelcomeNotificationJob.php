@@ -13,15 +13,12 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 
-class SendsWelcomeNotificationJob implements ShouldQueue
-{
-    use QueueQueueable;
+/**
+ * @property-read User $user
+ */
 
-    public function __construct(
-        public User $user
-    )
-    {
-    }
+class SendsWelcomeNotificationJob extends Tasks implements ShouldQueue
+{
     public function handle(): User
     {
         Log::info('envia notificação de boas-vindas');
